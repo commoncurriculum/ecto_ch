@@ -27,7 +27,7 @@ defmodule Ecto.Adapters.ClickHouse.InsertColumnOrderTest do
   end
 
   test "insert_all names columns in sorted order for maps and keyword lists" do
-    rows = [Map.new(@columns, &{&1, 1}), Map.new(@columns, &{&1, 2})]
+    rows = [column_numbers(1), column_numbers(100)]
     types = Enum.map(@columns, &{&1, :u64})
 
     assert {2, nil} = TestRepo.insert_all("wide_rows", rows, types: types)
@@ -38,7 +38,13 @@ defmodule Ecto.Adapters.ClickHouse.InsertColumnOrderTest do
 
     assert column_names(receive_insert()) == @sorted_names
 
-    assert TestRepo.query!("SELECT sum(column_1), sum(column_40) FROM wide_rows").rows == [[6, 6]]
+    sums = Enum.map_join(@columns, ", ", &"sum(#{&1})")
+    expected = Enum.map(1..40, &(2 * (&1 + 100 * &1)))
+    assert TestRepo.query!("SELECT #{sums} FROM wide_rows").rows == [expected]
+  end
+
+  defp column_numbers(scale) do
+    @columns |> Enum.with_index(1) |> Map.new(fn {column, n} -> {column, scale * n} end)
   end
 
   defp receive_insert do
