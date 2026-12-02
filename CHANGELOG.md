@@ -4,6 +4,10 @@
 
 - Depend on commoncurriculum/ch, which emits `[:ch, :query, :start | :stop | :exception]` telemetry for every query, Ecto's included
 - `insert_all` lists columns in sorted order. Ecto takes them from a map's keys, whose order depends on the order atoms were created on each node, so each node sent different SQL and ClickHouse kept a separate async insert buffer for each.
+
+## 0.11.2 (2026-12-02)
+
+- Require Ecto 3.15. https://github.com/plausible/ecto_ch/pull/331
 - Fix structure dumps starting with ClickHouse 26.8, where `X-ClickHouse-Format` takes precedence over `SELECT ... FORMAT` output clauses https://github.com/plausible/ecto_ch/pull/312
 
 ## 0.11.1 (2026-08-17)
