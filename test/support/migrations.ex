@@ -158,7 +158,8 @@ defmodule EctoClickHouse.Integration.Migration do
     create table(:accounts, primary_key: false, engine: "MergeTree") do
       add :id, :UInt64, primary_key: true
       add :name, :string
-      add :email, :string
+      # TODO support collate nocase
+      add :email, :string, collate: :nocase
       timestamps()
     end
 

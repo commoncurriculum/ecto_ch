@@ -2,7 +2,7 @@ defmodule EctoCh.MixProject do
   use Mix.Project
 
   @source_url "https://github.com/plausible/ecto_ch"
-  @version "0.11.2"
+  @version "0.11.1"
 
   def project do
     [
@@ -40,8 +40,8 @@ defmodule EctoCh.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:ch, github: "commoncurriculum/ch", ref: "442f276dd5e1e191625f5fbda61fe85f14c30f96"},
-      {:ecto_sql, "~> 3.15.0"},
+      {:ch, github: "commoncurriculum/ch", ref: "7ebfd3c2b0fe3253b677bcd508ba29bd96611395"},
+      {:ecto_sql, "~> 3.14.0"},
       {:benchee, "~> 1.1", only: :bench},
       {:dialyxir, "~> 1.2", only: [:dev, :test], runtime: false},
       {:ex_doc, ">= 0.0.0", only: :docs},
