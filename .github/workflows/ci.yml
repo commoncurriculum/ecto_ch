@@ -11,6 +11,7 @@ on:
 jobs:
   test:
     name: "test @ elixir:${{ matrix.elixir }} otp:${{ matrix.otp }} clickhouse:${{ matrix.clickhouse }} ${{ matrix.dialyzer && ' +dialyzer' || '' }}${{ matrix.lint && ' +lint' || '' }}"
+    # OTP 25 builds are unavailable on Ubuntu 26.04.
     runs-on: ubuntu-24.04
 
     strategy:
@@ -34,7 +35,7 @@ jobs:
           # - https://github.com/plausible/analytics/blob/master/.github/workflows/elixir.yml
           - elixir: "1.20.2"
             otp: "28.5.0.3"
-            clickhouse: "25.11.5.8"
+            clickhouse: "26.10.3.7"
 
     services:
       clickhouse:
