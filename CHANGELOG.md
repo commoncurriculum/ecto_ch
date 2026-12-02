@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Depend on commoncurriculum/ch, which emits `[:ch, :query, :start | :stop | :exception]` telemetry for every query, Ecto's included
+- `insert_all` lists columns in sorted order. Ecto takes them from a map's keys, and for more than 32 columns that order follows atom creation, so each node sent different SQL and ClickHouse kept a separate async insert buffer for each.
 
 ## 0.11.2 (2026-12-02)
 

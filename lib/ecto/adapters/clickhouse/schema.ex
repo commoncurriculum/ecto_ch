@@ -42,6 +42,7 @@ defmodule Ecto.Adapters.ClickHouse.Schema do
   defp insert_rows(adapter_meta, schema_meta, header, rows, opts) do
     %{source: source, prefix: prefix, schema: schema} = schema_meta
 
+    header = Enum.sort(header)
     names = prepare_names(header)
     types = prepare_types(schema, header, opts)
     opts = [{:names, names}, {:types, types} | opts]
