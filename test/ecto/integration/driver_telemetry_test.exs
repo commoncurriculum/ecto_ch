@@ -52,7 +52,8 @@ defmodule Ecto.Integration.DriverTelemetryTest do
   end
 
   test "a repo query's events carry the query_id ClickHouse ran it under" do
-    server_query_id = TestRepo.one(from x in fragment("system.one"), select: fragment("queryID()"))
+    server_query_id =
+      TestRepo.one(from x in fragment("system.one"), select: fragment("queryID()"))
 
     assert_receive {[:ch, :query, :start], %{query_id: ^server_query_id}}
     assert_receive {[:ch, :query, :stop], %{query_id: ^server_query_id}}
@@ -64,6 +65,7 @@ defmodule Ecto.Integration.DriverTelemetryTest do
                settings: [query_id: "ecto-telemetry-query-id"]
              )
 
+    assert_receive {[:ch, :query, :start], %{query_id: "ecto-telemetry-query-id"}}
     assert_receive {[:ch, :query, :stop], %{query_id: "ecto-telemetry-query-id"}}
   end
 end
