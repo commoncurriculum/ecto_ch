@@ -40,7 +40,7 @@ defmodule EctoCh.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:ch, github: "commoncurriculum/ch", ref: "d04ae1d30cf603b0cc0185830aaa254ce32ed02e"},
+      {:ch, github: "commoncurriculum/ch", ref: "7123e9dd2575488e31dfe583a4ecef6b79421e82"},
       {:ecto_sql, "~> 3.15.0"},
       {:benchee, "~> 1.1", only: :bench},
       {:dialyxir, "~> 1.2", only: [:dev, :test], runtime: false},
