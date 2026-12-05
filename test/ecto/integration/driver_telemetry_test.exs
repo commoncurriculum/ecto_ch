@@ -50,4 +50,18 @@ defmodule Ecto.Integration.DriverTelemetryTest do
 
     assert_receive {[:ch, :query, :start], %{query: %Ch.Query{command: :insert}, source: "posts"}}
   end
+
+  test "a repo query's start and stop events carry the same query_id" do
+    TestRepo.all(from p in Post, select: p.id)
+
+    assert_receive {[:ch, :query, :start], %{query_id: query_id}}
+    assert is_binary(query_id)
+    assert_receive {[:ch, :query, :stop], %{query_id: ^query_id}}
+  end
+
+  test "a query_id in a repo query's settings is the one reported" do
+    TestRepo.all(from(p in Post, select: p.id), settings: [query_id: "ecto-telemetry-query-id"])
+
+    assert_receive {[:ch, :query, :stop], %{query_id: "ecto-telemetry-query-id"}}
+  end
 end

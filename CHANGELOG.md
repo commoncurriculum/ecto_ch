@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Depend on commoncurriculum/ch, which emits `[:ch, :query, :start | :stop | :exception]` telemetry for every query, Ecto's included
+- Depend on commoncurriculum/ch, which emits `[:ch, :query, :start | :stop | :exception]` telemetry for every query, Ecto's included. Every query is sent with a random `query_id` setting unless its `:settings` give one, and the telemetry metadata carries it as `:query_id`
 - `insert_all` lists columns in sorted order. Ecto takes them from a map's keys, whose order depends on the order atoms were created on each node, so each node sent different SQL and ClickHouse kept a separate async insert buffer for each.
 
 ## 0.11.2 (2026-12-02)
