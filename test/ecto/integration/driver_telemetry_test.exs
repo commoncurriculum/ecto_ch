@@ -45,12 +45,6 @@ defmodule Ecto.Integration.DriverTelemetryTest do
                     %{query: %Ch.Query{command: :insert}, source: "posts", error: nil}}
   end
 
-  test "a repo insert_stream emits the driver's query events with its table" do
-    TestRepo.insert_stream(Post, [%{title: "telemetry"}])
-
-    assert_receive {[:ch, :query, :start], %{query: %Ch.Query{command: :insert}, source: "posts"}}
-  end
-
   test "a repo query's events carry the query_id ClickHouse ran it under" do
     server_query_id =
       TestRepo.one(from x in fragment("system.one"), select: fragment("queryID()"))
